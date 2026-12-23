@@ -1,0 +1,153 @@
+{
+    "layer": "top",
+    "modules-left": ["hyprland/workspaces", "group/backlight", "group/media"],
+    "modules-center": ["cpu", "memory", "power-profiles-daemon", "clock"],
+    "modules-right": ["hyprland/submap", "group/volume", "network", "tray", "bluetooth", "battery", "custom/power"],
+    "hyprland/window": {
+        "max-length": 50
+    },
+	"hyprland/workspaces": {
+		"disable-scroll": true,
+		"all-outputs": true,
+		"active-only": false,
+		"format": "{name}",
+		"tooltip": false
+	},
+	"backlight": {
+        // "device": "acpi_video1",
+        "format": "BRIGHTNESS: {percent}%",
+        "min-brightness": 1,
+    },
+	"backlight/slider": {
+        "min": 10,
+        "max": 100,
+        "orientation": "horizontal"
+    },
+	"group/backlight": {
+      "orientation": "horizontal",
+      "modules": [
+        "backlight",
+        "backlight/slider"
+      ]
+    }, 
+    "battery": {
+        "states": {
+            //"good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% Full",
+        "format-charging": "{capacity}% 󰃨",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+    },
+    //"battery#bat2": {
+    //    "bat": "BAT2"
+    //},
+    "power-profiles-daemon": {
+      "format": "{icon}",
+      "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
+      "tooltip": true,
+      "format-icons": {
+        //"default": "",
+        //"performance": "",
+        //"balanced": "",
+        //"power-saver": ""
+		"default": "Default",
+        "performance": "PERFORMANCE",
+        "balanced": "BALANCED",
+        "power-saver": "POWER-SAVER"
+      }
+    },
+    "bluetooth": {
+      "format": "",
+      "format-disabled": "", // an empty format will hide the module
+      "format-connected": "{num_connections}",
+      "tooltip-format": "{controller_alias}\t{controller_address}",
+      "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+      "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+      "on-click": "exec kitty --title=bluetui -e bluetui"
+    },
+    "cpu": {
+        "interval": 10,
+        "format": " {}%",
+        "max-length": 10,
+        "on-click": "exec kitty --title=btop -e btop"
+    },
+    "memory": {
+        "interval": 30,
+        "format": " {percentage}%",
+        "tooltip-format": "{used:0.1f}G/{total:0.1f}G used",
+        "on-click": "exec kitty --title=htop -e htop",
+    },
+    "network": {
+        "format": "",
+        //"format-wifi": "{essid} ({signalStrength}%)",
+        "format-wifi": "{ipaddr}/{cidr}",
+        "format-ethernet": "{ipaddr}/{cidr}", //
+        "format-disconnected": "No Internet", //An empty format will hide the module.
+        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
+        "tooltip-format-ethernet": "{ifname} ",
+        "tooltip-format-disconnected": "󰖪",
+        "max-length": 50,
+        "on-click": "exec nmcr",
+    },
+    "tray": {
+        //"icon-size": 21,
+        "spacing": 3,
+         "icons": {
+	   "nm-applet": "wifi-custom",
+           "blueman": "bluetooth-custom",
+         }
+    },
+    "clock": {
+      //"format": "󰥔 {:%a, %d. %b %I:%M %p}",
+	  "format": "󰥔 {:%H:%M - %d %b'%y}",
+      "tooltip-format": "<tt><small>{calendar}</small></tt>",
+      "calendar": {
+        "format": {
+          "today": "<span color='#75f1fa'><b>{}</b></span>"
+        }
+      },
+      "on-click": "exec chromium --app=https://calendar.google.com"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-muted": "Muted",
+        "format-icons": {
+            "default": ["", ""]
+        },
+        "scroll-step": 1,
+        "ignored-sinks": ["Easy Effects Sink"],
+        "on-click": "pavucontrol",
+    },
+    "pulseaudio/slider": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal"
+    },
+    "group/volume": {
+      "orientation": "horizontal",
+      "modules": [
+        "pulseaudio",
+        "pulseaudio/slider"
+      ]
+    }, 
+    "custom/power": {
+        "format" : " ⏻ Power",
+                "tooltip": false,
+                "menu": "on-click",
+                "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+                "menu-actions": {
+						"lock": "hyprshutdown --post-cmd 'loginctl terminate-user $USER'",
+                        "shutdown": "shutdown now",
+                        "reboot": "reboot",
+                        "suspend": "systemctl suspend",
+                }
+    }
+}

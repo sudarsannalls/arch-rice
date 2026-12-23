@@ -1,0 +1,173 @@
+@define-color highlight rgba(255, 0, 60, 1);
+@define-color dark-9 rgba(24, 24, 27, 1);
+@define-color dark-8 rgba(39, 39, 42, 1);
+@define-color dark-7 rgba(63, 63, 70, 1);
+@define-color dark-6 rgba(82, 82, 91, 1);
+@define-color dark-5 rgba(255, 0, 0, 1);
+
+* {
+  /* `otf-font-awesome` is required to be installed for icons */
+  font-family: JetBrainsMono Nerd Font Propo;
+  font-size: 13px;
+}
+
+window#waybar {
+  background-color: @dark-9;
+  color: white;
+  font-weight: 700;
+}
+
+#workspaces button {
+  padding: 0px;
+  margin: 2px 2px 2px 2px;
+  background: transparent;
+  border-radius: 2px;
+  border: 2px solid @highlight;
+  color: white;
+}
+
+#workspaces button.active {
+  background: @highlight;
+  color: black;
+  font-weight: 700;
+}
+
+#submap,
+#battery,
+#bluetooth,
+/*#network,
+#tray,*/
+#cpu,
+#memory,
+#volume {
+  border-radius: 0px;
+  padding: 0px 5px;
+  margin: 0px 5px;
+}
+
+#power-profiles-daemon,
+#custom-power {
+  border-radius: 2px;
+  padding: 0px 5px;
+  background: @highlight;
+  margin: 0px 5px;
+}
+
+#power-profiles-daemon.performance {
+    color: @highlight;
+    background-color: black;
+}
+
+/* Balanced mode */
+#power-profiles-daemon.balanced {
+    color: #50fa7b;
+    background-color: black;
+}
+
+/* Power saver mode */
+#power-profiles-daemon.power-saver {
+    color: #f1fa8c;
+    background-color: black;
+}
+
+#tray,
+#bluetooth {
+	margin: 0px;
+    padding: 0px;
+}
+
+/* Connected to Wi-Fi */
+#network.wifi {
+    color: #00ff99;
+    padding: 0 2px;
+}
+
+/* Connected through Ethernet */
+#network.ethernet {
+    color: #00bfff;
+    padding: 0 2px;
+}
+
+/* Disconnected */
+#network.disconnected {
+    color: #ff5555;
+    padding: 0 8px;
+}
+
+#submap,
+#workspaces button.urgent {
+  background: rgba(227, 81, 73, 1);
+  color: black;
+}
+
+#backlight-slider,
+#pulseaudio-slider {
+  padding: 0px;
+  margin: 0px;
+  margin-left: 8px;
+}
+#backlight-slider slider,
+#pulseaudio-slider slider {
+  all: unset;
+  min-height: 0;
+  min-width: 0;
+  opacity: 0;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+#backlight-slider trough,
+#pulseaudio-slider trough {
+  min-height: 15px;
+  min-width: 75px;
+  border-radius: 0px;
+  background: @dark-7;
+}
+
+#backlight-slider highlight,
+#pulseaudio-slider highlight {
+  min-width: 10px;
+  border-radius: 0px;
+  background: @highlight;
+}
+
+#media {
+  color: #42ff9f;
+  margin: 0px 0px 0px 80px;
+}
+
+#custom-media-animation {
+  font-size: 13px;
+  margin-right: 10px;
+}
+
+#custom-media-now-playing {
+  margin-right: 10px;
+}
+
+#custom-media-time {
+  color: @dark-5;
+  font-size: 14px;
+}
+
+tooltip {
+  background: black;
+  border-radius: 5px;
+}
+
+tooltip label {
+  color: white;
+}
+
+
+#backlight-slider slider,
+#pulseaudio-slider slider,
+#backlight-slider trough,
+#pulseaudio-slider trough,
+#backlight-slider highlight,
+#pulseaudio-slider highlight {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}

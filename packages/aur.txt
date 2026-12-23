@@ -1,0 +1,4 @@
+ffnvcodec-headers13.0
+freedownloadmanager
+google-chrome
+notepadnext
