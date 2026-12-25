@@ -29,6 +29,29 @@ hl.monitor({
     scale    = "1",
 })
 
+-- Mirror monitors
+--hl.monitor({
+--    output = "HDMI-A-2",
+--    mode = "preferred",
+--    position = "auto",
+--    scale = "1",
+--    mirror = "eDP-2"
+--})
+
+-- Extending monitor
+--hl.monitor({
+--    output = "eDP-2",
+--    mode = "preferred",
+--    position = "0x0",
+--    scale = 1
+--})
+
+--hl.monitor({
+--    output = "HDMI-A-2",
+--    mode = "preferred",
+--    position = "1920x0",
+--    scale = 1.5
+--})
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -58,6 +81,8 @@ hl.on("hyprland.start", function ()
    hl.exec_cmd("hyprpaper")
    hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 end)
+
+-- Bluetooth floating window
 
 
 -------------------------------
@@ -251,7 +276,7 @@ hl.config({
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
         touchpad = {
-            natural_scroll = false,
+            natural_scroll = true,
             scroll_factor = 0.2,
         },
     },
@@ -382,4 +407,13 @@ hl.window_rule({
 
     move  = "20 monitor_h-120",
     float = true,
+})
+
+hl.window_rule({
+    name  = "blueman-floating",
+    match = { class = "blueman-manager" },
+
+    float  = true,
+    size   = "650 500",
+    center = true,
 })
